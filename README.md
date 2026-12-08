@@ -18,7 +18,15 @@ WinUI 3 app is built.
 | NVIDIA vibrance | NVAPI, from the NVIDIA driver | Yes, so the original is saved and restored |
 | Resolution | Windows display settings, temporary changes only | Reverts on reset or reboot |
 
-## Try the spike
+## Download
+
+Get `levitas-arc-spike-<version>-win-x64.zip` from the Releases page, unzip it, and run
+`levitas-spike.exe` from a terminal. Nothing to install: the .NET runtime is inside the exe.
+It is not signed yet, so Windows SmartScreen will warn: choose More info, then Run anyway.
+
+To publish a new download, push a tag such as `v0.1.0`; the release workflow builds and attaches the zip.
+
+## Try the spike from source
 
 Requires the .NET 8 SDK on Windows.
 

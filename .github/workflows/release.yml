@@ -1,0 +1,30 @@
+name: release
+
+# Push a tag like v0.1.0 to build the download zip and attach it to a GitHub Release.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet test LevitasArc.sln -c Release
+      - run: dotnet publish src/LevitasArc.Spike -c Release -r win-x64 -p:DebugType=none -o out
+      - shell: pwsh
+        run: |
+          Copy-Item README.md out/
+          Copy-Item LICENSE out/LICENSE.txt
+          $name = "levitas-arc-spike-$($env:GITHUB_REF_NAME.TrimStart('v'))-win-x64.zip"
+          Compress-Archive -Path out/* -DestinationPath $name
+          (Get-FileHash $name -Algorithm SHA256).Hash.ToLower() + "  $name" | Out-File "$name.sha256" -Encoding ascii
+          gh release create $env:GITHUB_REF_NAME $name "$name.sha256" --title "Levitas Arc $env:GITHUB_REF_NAME" --notes "Phase 1 test build for Windows 10/11, 64-bit. Not signed yet, so Windows SmartScreen will warn."
+        env:
+          GH_TOKEN: ${{ github.token }}

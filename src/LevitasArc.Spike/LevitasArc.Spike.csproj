@@ -8,6 +8,17 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <AssemblyName>levitas-spike</AssemblyName>
+    <Version>0.1.0</Version>
+    <Company>Opifex Studios</Company>
+    <Product>Levitas Arc</Product>
+    <Description>Levitas Arc phase 1 test tool</Description>
+    <!-- Download build: one compressed, trimmed exe with the .NET runtime inside. -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>partial</TrimMode>
   </PropertyGroup>
 
   <ItemGroup>

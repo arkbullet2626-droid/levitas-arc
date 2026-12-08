@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using LevitasArc.Core.Display;
 
 namespace LevitasArc.Core.Safety;
@@ -38,7 +39,7 @@ public sealed class RestorePoint
     {
         path ??= DefaultPath;
         if (!File.Exists(path)) return null;
-        try { return JsonSerializer.Deserialize<RestorePoint>(File.ReadAllText(path)); }
+        try { return JsonSerializer.Deserialize(File.ReadAllText(path), RestorePointJson.Default.RestorePoint); }
         catch { return null; }
     }
 
@@ -46,7 +47,7 @@ public sealed class RestorePoint
     {
         path ??= DefaultPath;
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-        File.WriteAllText(path, JsonSerializer.Serialize(this));
+        File.WriteAllText(path, JsonSerializer.Serialize(this, RestorePointJson.Default.RestorePoint));
     }
 
     /// <summary>Puts gamma and vibrance back and deletes the restore point. Returns lines describing what happened.</summary>
@@ -70,3 +71,7 @@ public sealed class RestorePoint
         return log;
     }
 }
+
+/// <summary>Source-generated JSON, so the app can be trimmed safely.</summary>
+[JsonSerializable(typeof(RestorePoint))]
+internal partial class RestorePointJson : JsonSerializerContext { }
