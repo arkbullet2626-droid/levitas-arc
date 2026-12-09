@@ -11,7 +11,9 @@ never injects into a game. No account, no licence key, no telemetry.
 - **Colour:** a whole-screen filter for saturation, brightness, contrast and warmth.
 - **Per monitor:** NVIDIA Digital Vibrance and gamma, defaulting to your main monitor.
 - **Display:** resolution and refresh rate, tried first and kept only if you say so.
-- **Safe to close:** closing Levitas Arc puts gamma and vibrance back; the colour filter clears with it.
+- **Game profiles:** give a game its own look; it switches on when the game is in front and back when you leave it.
+- **Tray and start with Windows:** closing the window keeps Levitas Arc in the tray so profiles keep working. Quit from the tray menu.
+- **Safe to quit:** quitting puts gamma and vibrance back; the colour filter clears with it.
 
 | Area | How | Survives a crash? |
 | --- | --- | --- |

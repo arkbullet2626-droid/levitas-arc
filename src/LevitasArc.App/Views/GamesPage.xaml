@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="LevitasArc.App.Views.GamesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent">
+
+    <ScrollViewer>
+        <StackPanel Padding="32,8,32,32" Spacing="20" MaxWidth="820" HorizontalAlignment="Left">
+            <StackPanel Spacing="6">
+                <TextBlock Text="Games" Style="{StaticResource PageTitleTextStyle}" />
+                <TextBlock Style="{StaticResource SecondaryTextStyle}"
+                           Text="Give a game its own look. It switches on when the game is the window in front, and back to your default look when you leave it." />
+                <TextBlock x:Name="StatusText" Style="{StaticResource BodyTextStyle}" />
+            </StackPanel>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Add a game" Style="{StaticResource SectionTitleTextStyle}" />
+                    <TextBlock Style="{StaticResource SecondaryTextStyle}"
+                               Text="Start the game first and it shows up in the list, or type its program name, such as cs2.exe." />
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <ComboBox x:Name="ProgramBox" Header="Program" IsEditable="True" MinWidth="260"
+                                  PlaceholderText="Pick or type, e.g. cs2.exe" SelectionChanged="ProgramBox_SelectionChanged" />
+                        <TextBox x:Name="NameBox" Header="Name" MinWidth="220" PlaceholderText="e.g. Counter-Strike 2" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Button Content="Add game" Click="Add_Click" Style="{StaticResource PrimaryButtonStyle}" />
+                        <Button Content="Refresh list" Click="Refresh_Click" Style="{StaticResource SecondaryButtonStyle}" />
+                    </StackPanel>
+                    <TextBlock x:Name="AddError" Foreground="{ThemeResource OpifexDeepOrangeBrush}" Visibility="Collapsed" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock x:Name="EmptyText" Style="{StaticResource SecondaryTextStyle}"
+                       Text="No games yet. Add one above." />
+            <StackPanel x:Name="ProfileList" Spacing="12" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

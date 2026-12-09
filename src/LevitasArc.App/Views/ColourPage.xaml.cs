@@ -15,10 +15,49 @@ public sealed partial class ColourPage : Page
     private bool _loading = true;
     private IReadOnlyList<MonitorInfo> _monitors = Array.Empty<MonitorInfo>();
 
+    // null = the default look; otherwise a game profile's id.
+    private string? _profileId;
+    private List<string?> _lookIds = new();
+
     public ColourPage()
     {
         InitializeComponent();
-        Loaded += (_, _) => LoadFromSettings();
+        Loaded += (_, _) => OpenPage();
+        // Leaving the page hands the screen back to whatever game is in front.
+        Unloaded += (_, _) => Engine.EndEditing();
+    }
+
+    private string? _requestedProfileId;
+
+    protected override void OnNavigatedTo(Microsoft.UI.Xaml.Navigation.NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+        _requestedProfileId = e.Parameter as string;
+    }
+
+    private void OpenPage()
+    {
+        var profiles = Engine.Settings.Profiles;
+        _lookIds = new List<string?> { null };
+        _lookIds.AddRange(profiles.Select(p => (string?)p.Id));
+        var names = new List<string> { "Everything else (default look)" };
+        names.AddRange(profiles.Select(p => $"{p.Name}  ({p.ExeName})"));
+        LookBox.ItemsSource = names;
+        // Open on the game that was last in front, if it has a profile, otherwise the default look.
+        _profileId = _requestedProfileId ?? Engine.ActiveProfile?.Id;
+        if (!_lookIds.Contains(_profileId)) _profileId = null;
+        LookBox.SelectedIndex = Math.Max(0, _lookIds.IndexOf(_profileId));
+        Engine.BeginEditing(_profileId);
+        LoadFromSettings();
+    }
+
+    private void LookBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (!_ready || LookBox.SelectedIndex < 0) return;
+        _profileId = _lookIds[LookBox.SelectedIndex];
+        Engine.BeginEditing(_profileId);
+        _ready = false;
+        LoadFromSettings();
     }
 
     private static Services.DisplayEngine Engine => App.Engine;
@@ -26,7 +65,7 @@ public sealed partial class ColourPage : Page
     private void LoadFromSettings()
     {
         _loading = true;
-        var s = Engine.Settings;
+        var s = Engine.LookFor(_profileId);
         FilterToggle.IsOn = s.FilterEnabled;
         SaturationSlider.Value = s.Color.SaturationPercent;
         BrightnessSlider.Value = s.Color.Brightness;
@@ -63,7 +102,7 @@ public sealed partial class ColourPage : Page
         if (!_ready) return;
         if (_loading) return;
         UpdateColourLabels();
-        Engine.SetColor(ColourFromSliders(), FilterToggle.IsOn);
+        Engine.SetColor(_profileId, ColourFromSliders(), FilterToggle.IsOn);
         ShowProblems();
     }
 
@@ -72,7 +111,7 @@ public sealed partial class ColourPage : Page
         if (!_ready) return;
         UpdateColourLabels();
         if (_loading) return;
-        Engine.SetColor(ColourFromSliders(), FilterToggle.IsOn);
+        Engine.SetColor(_profileId, ColourFromSliders(), FilterToggle.IsOn);
         ShowProblems();
     }
 
@@ -86,7 +125,7 @@ public sealed partial class ColourPage : Page
         WarmthSlider.Value = 0;
         _loading = false;
         UpdateColourLabels();
-        Engine.SetColor(ColorSettings.Default, FilterToggle.IsOn);
+        Engine.SetColor(_profileId, ColorSettings.Default, FilterToggle.IsOn);
         ShowProblems();
     }
 
@@ -123,7 +162,7 @@ public sealed partial class ColourPage : Page
             return;
         }
 
-        var saved = Engine.Settings.For(mon.DeviceName);
+        var saved = Engine.LookFor(_profileId).For(mon.DeviceName);
         var vib = Engine.Vibrance(mon.DeviceName);
         bool hasVibrance = vib != null;
 
@@ -157,7 +196,7 @@ public sealed partial class ColourPage : Page
     {
         var mon = SelectedMonitor;
         if (mon == null) return;
-        Engine.SetMonitor(mon.DeviceName, new MonitorSettings
+        Engine.SetMonitor(_profileId, mon.DeviceName, new MonitorSettings
         {
             Vibrance = VibranceToggle.IsOn ? (int)VibranceSlider.Value : null,
             Gamma = GammaToggle.IsOn ? GammaSlider.Value / 100.0 : null,

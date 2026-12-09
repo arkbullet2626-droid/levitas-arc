@@ -8,7 +8,7 @@
     <ScrollViewer>
         <StackPanel Padding="32,8,32,32" Spacing="20" MaxWidth="820" HorizontalAlignment="Left">
             <StackPanel Spacing="6">
-                <TextBlock Text="About" Style="{StaticResource PageTitleTextStyle}" />
+                <TextBlock Text="Settings" Style="{StaticResource PageTitleTextStyle}" />
                 <TextBlock x:Name="VersionText" Style="{StaticResource SecondaryTextStyle}" />
             </StackPanel>
 
@@ -18,6 +18,17 @@
                     <TextBlock Style="{StaticResource BodyTextStyle}"
                                Text="Levitas Arc changes what your screen shows: colour, vibrance, gamma and resolution. It never reads or changes a game's memory and never injects into a game. No account, no licence key, no tracking." />
                     <HyperlinkButton Content="Source code and downloads on GitHub" NavigateUri="https://github.com/arkbullet2626-droid/levitas-arc" Padding="0" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Background" Style="{StaticResource SectionTitleTextStyle}" />
+                    <TextBlock Style="{StaticResource BodyTextStyle}"
+                               Text="Game profiles only switch while Levitas Arc is running. Keep it in the tray (bottom right, near the clock) so your colours follow your games." />
+                    <ToggleSwitch x:Name="TrayToggle" Header="Keep running in the tray when I close the window" Toggled="Tray_Toggled" />
+                    <ToggleSwitch x:Name="StartupToggle" Header="Start with Windows (quietly, in the tray)" Toggled="Startup_Toggled" />
+                    <TextBlock x:Name="StartupError" Style="{StaticResource SecondaryTextStyle}" Visibility="Collapsed" TextWrapping="Wrap" />
                 </StackPanel>
             </Border>
 

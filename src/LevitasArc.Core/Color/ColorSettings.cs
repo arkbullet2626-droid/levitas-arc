@@ -6,16 +6,16 @@ namespace LevitasArc.Core.Color;
 public sealed record ColorSettings
 {
     /// <summary>0 to 300. 100 = no change.</summary>
-    public int SaturationPercent { get; init; } = 100;
+    public int SaturationPercent { get; set; } = 100;
 
     /// <summary>-100 to 100. 0 = no change.</summary>
-    public int Brightness { get; init; }
+    public int Brightness { get; set; }
 
     /// <summary>0 to 200. 100 = no change.</summary>
-    public int ContrastPercent { get; init; } = 100;
+    public int ContrastPercent { get; set; } = 100;
 
     /// <summary>-100 (cool) to 100 (warm). 0 = no change.</summary>
-    public int Warmth { get; init; }
+    public int Warmth { get; set; }
 
     public static ColorSettings Default { get; } = new();
 

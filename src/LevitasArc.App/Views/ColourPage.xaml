@@ -10,8 +10,11 @@
             <StackPanel Spacing="6">
                 <TextBlock Text="Colour" Style="{StaticResource PageTitleTextStyle}" />
                 <TextBlock Style="{StaticResource SecondaryTextStyle}"
-                           Text="Changes apply as you move a slider and stay while Levitas Arc is open. Closing it puts your screen back to normal." />
+                           Text="Changes show as you move a slider. Pick a game in Settings for to tune its own look; add games on the Games page." />
             </StackPanel>
+
+            <ComboBox x:Name="LookBox" Header="Settings for" MinWidth="320"
+                      SelectionChanged="LookBox_SelectionChanged" AutomationProperties.Name="Which look to edit" />
 
             <InfoBar x:Name="ProblemBar" Severity="Warning" IsOpen="False" IsClosable="True" Title="Something didn't apply" />
 

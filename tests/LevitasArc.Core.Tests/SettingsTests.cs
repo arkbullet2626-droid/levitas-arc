@@ -59,7 +59,9 @@ public class SettingsTests : IDisposable
         Directory.CreateDirectory(_dir);
         string path = PathIn("wild.json");
         File.WriteAllText(path, """{ "Color": { "SaturationPercent": 5000 } }""");
-        Assert.Equal(300, AppSettings.Load(path).Color.SaturationPercent);
+        var loaded = AppSettings.Load(path);
+        Assert.True(AppSettings.LastLoadError == null, AppSettings.LastLoadError);
+        Assert.Equal(300, loaded.Color.SaturationPercent);
     }
 
     [Fact]

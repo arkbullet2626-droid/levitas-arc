@@ -50,16 +50,22 @@
                             <TextBlock Text="Colour" FontSize="14" VerticalAlignment="Center" />
                         </StackPanel>
                     </ListViewItem>
+                    <ListViewItem Tag="games" AutomationProperties.Name="Games">
+                        <StackPanel Orientation="Horizontal" Spacing="14">
+                            <FontIcon Glyph="&#xE7FC;" FontSize="16" />
+                            <TextBlock Text="Games" FontSize="14" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </ListViewItem>
                     <ListViewItem Tag="display" AutomationProperties.Name="Display">
                         <StackPanel Orientation="Horizontal" Spacing="14">
                             <FontIcon Glyph="&#xE7F4;" FontSize="16" />
                             <TextBlock Text="Display" FontSize="14" VerticalAlignment="Center" />
                         </StackPanel>
                     </ListViewItem>
-                    <ListViewItem Tag="about" AutomationProperties.Name="About">
+                    <ListViewItem Tag="settings" AutomationProperties.Name="Settings">
                         <StackPanel Orientation="Horizontal" Spacing="14">
-                            <FontIcon Glyph="&#xE946;" FontSize="16" />
-                            <TextBlock Text="About" FontSize="14" VerticalAlignment="Center" />
+                            <FontIcon Glyph="&#xE713;" FontSize="16" />
+                            <TextBlock Text="Settings" FontSize="14" VerticalAlignment="Center" />
                         </StackPanel>
                     </ListViewItem>
                 </ListView>

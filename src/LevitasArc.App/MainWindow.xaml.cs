@@ -10,9 +10,14 @@ namespace LevitasArc.App;
 
 public sealed partial class MainWindow : Window
 {
+    private object? _pendingParameter;
+
+    public static MainWindow? Current { get; private set; }
+
     public MainWindow()
     {
         InitializeComponent();
+        Current = this;
 
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(AppTitleBar);
@@ -36,15 +41,32 @@ public sealed partial class MainWindow : Window
         NavList.SelectedIndex = 0;
     }
 
+    /// <summary>Opens a section, e.g. Go("colour", profileId) from the Games page.</summary>
+    public void Go(string tag, object? parameter = null)
+    {
+        _pendingParameter = parameter;
+        var item = NavList.Items.OfType<ListViewItem>().FirstOrDefault(i => (i.Tag as string) == tag);
+        if (item == null) return;
+        if (NavList.SelectedItem == item) Navigate(tag, force: true);
+        else NavList.SelectedItem = item;
+    }
+
     private void NavList_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (NavList.SelectedItem is not ListViewItem item) return;
-        Type page = (item.Tag as string) switch
+        if (NavList.SelectedItem is ListViewItem item) Navigate(item.Tag as string, force: false);
+    }
+
+    private void Navigate(string? tag, bool force)
+    {
+        Type page = tag switch
         {
+            "games" => typeof(GamesPage),
             "display" => typeof(DisplayPage),
-            "about" => typeof(AboutPage),
+            "settings" => typeof(AboutPage),
             _ => typeof(ColourPage),
         };
-        if (ContentFrame.CurrentSourcePageType != page) ContentFrame.Navigate(page);
+        object? parameter = _pendingParameter;
+        _pendingParameter = null;
+        if (force || ContentFrame.CurrentSourcePageType != page) ContentFrame.Navigate(page, parameter);
     }
 }
