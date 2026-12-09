@@ -34,9 +34,37 @@
 
             <Border Style="{StaticResource CardBorderStyle}">
                 <StackPanel Spacing="12">
+                    <TextBlock Text="Hotkeys" Style="{StaticResource SectionTitleTextStyle}" />
+                    <TextBlock Style="{StaticResource BodyTextStyle}"
+                               Text="These work while you're in a game. Click a box and press the keys you want. Backspace turns one off." />
+                    <Grid ColumnSpacing="12" RowSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200" />
+                            <ColumnDefinition Width="220" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="Pause or resume colours" VerticalAlignment="Center" Style="{StaticResource BodyTextStyle}" />
+                        <TextBox x:Name="PauseKeyBox" Grid.Column="1" IsReadOnly="True" Tag="Pause" AutomationProperties.Name="Hotkey to pause colours" />
+                        <TextBlock Grid.Row="1" Text="Next scene" VerticalAlignment="Center" Style="{StaticResource BodyTextStyle}" />
+                        <TextBox x:Name="SceneKeyBox" Grid.Row="1" Grid.Column="1" IsReadOnly="True" Tag="NextScene" AutomationProperties.Name="Hotkey for next scene" />
+                        <TextBlock Grid.Row="2" Text="Open Levitas Arc" VerticalAlignment="Center" Style="{StaticResource BodyTextStyle}" />
+                        <TextBox x:Name="OpenKeyBox" Grid.Row="2" Grid.Column="1" IsReadOnly="True" Tag="Open" AutomationProperties.Name="Hotkey to open Levitas Arc" />
+                    </Grid>
+                    <TextBlock x:Name="HotkeyMessage" Foreground="{ThemeResource OpifexDeepOrangeBrush}" Visibility="Collapsed" TextWrapping="Wrap" />
+                    <Button Content="Put hotkeys back to default" Click="DefaultHotkeys_Click" Style="{StaticResource SecondaryButtonStyle}" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="12">
                     <TextBlock Text="Put everything back" Style="{StaticResource SectionTitleTextStyle}" />
                     <TextBlock Style="{StaticResource BodyTextStyle}"
-                               Text="Turns off the colour filter, puts gamma and vibrance back to how Windows had them, and forgets your Levitas Arc settings." />
+                               Text="Turns off the colour filter, puts gamma and vibrance back to how Windows had them, and forgets your looks, game profiles and presets." />
                     <Button Content="Reset everything" Click="ResetAll_Click" Style="{StaticResource SecondaryButtonStyle}" />
                     <TextBlock x:Name="ResetDone" Style="{StaticResource SecondaryTextStyle}" Visibility="Collapsed"
                                Text="Done. Your screen is back to normal." />

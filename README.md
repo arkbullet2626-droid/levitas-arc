@@ -12,6 +12,8 @@ never injects into a game. No account, no licence key, no telemetry.
 - **Per monitor:** NVIDIA Digital Vibrance and gamma, defaulting to your main monitor.
 - **Display:** resolution and refresh rate, tried first and kept only if you say so.
 - **Game profiles:** give a game its own look; it switches on when the game is in front and back when you leave it.
+- **Presets and scenes:** built-in and your own presets. Show one as a scene while you play (Ctrl+Alt+F10 steps through them), copy it into a game's look, or share it as a short code.
+- **Hotkeys:** pause colours, next scene and open the app, all changeable in Settings.
 - **Tray and start with Windows:** closing the window keeps Levitas Arc in the tray so profiles keep working. Quit from the tray menu.
 - **Safe to quit:** quitting puts gamma and vibrance back; the colour filter clears with it.
 

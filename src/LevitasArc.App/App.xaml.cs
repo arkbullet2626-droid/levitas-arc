@@ -11,6 +11,7 @@ public partial class App : Application
     private static App? _current;
     private MainWindow? _window;
     private TrayIcon? _tray;
+    private HotkeyService? _hotkeys;
     private bool _quitting;
     private bool _toldAboutTray;
 
@@ -60,26 +61,69 @@ public partial class App : Application
 
         _tray = new TrayIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "LevitasArc.ico"), "Levitas Arc");
         _tray.Clicked += ShowMainWindow;
-        _tray.MenuItems = () => new List<TrayIcon.MenuItem?>
-        {
-            new("Open Levitas Arc", ShowMainWindow),
-            null,
-            new(StatusText(), null, Enabled: false),
-            new("Pause colours", () => Engine.SetPaused(!Engine.IsPaused), Checked: Engine.IsPaused),
-            null,
-            new("Quit", Quit),
-        };
+        _tray.MenuItems = TrayMenu;
         Engine.StateChanged += () => _tray?.SetTooltip($"Levitas Arc: {StatusText()}");
         _tray.SetTooltip($"Levitas Arc: {StatusText()}");
+
+        _hotkeys = new HotkeyService(_tray.Handle);
+        _tray.HotkeyPressed += id =>
+        {
+            switch ((HotkeyAction)id)
+            {
+                case HotkeyAction.Pause: Engine.SetPaused(!Engine.IsPaused); break;
+                case HotkeyAction.NextScene: NextScene(notify: true); break;
+                case HotkeyAction.Open: ShowMainWindow(); break;
+            }
+        };
+        ApplyHotkeys();
 
         // Started by Windows at sign-in: stay in the tray.
         bool startHidden = Environment.GetCommandLineArgs().Contains(StartWithWindows.TrayArgument);
         if (!startHidden) _window.Activate();
     }
 
-    private static string StatusText() =>
-        Engine.IsPaused ? "paused" :
-        Engine.ActiveProfile is { } p ? $"{p.Name} profile" : "default look";
+    private IReadOnlyList<TrayIcon.MenuItem?> TrayMenu()
+    {
+        var items = new List<TrayIcon.MenuItem?>
+        {
+            new TrayIcon.MenuItem("Open Levitas Arc", ShowMainWindow),
+            null,
+            new TrayIcon.MenuItem(StatusText(), null, Enabled: false),
+            new TrayIcon.MenuItem("Pause colours", () => Engine.SetPaused(!Engine.IsPaused), Checked: Engine.IsPaused),
+            new TrayIcon.MenuItem("Next scene", () => NextScene(notify: false)),
+        };
+        if (Engine.ActiveScene is { } scene)
+            items.Add(new TrayIcon.MenuItem($"Turn off scene ({scene.Name})", () => Engine.SetScene(null)));
+        items.Add(null);
+        items.Add(new TrayIcon.MenuItem("Quit", Quit));
+        return items;
+    }
+
+    private static string StatusText()
+    {
+        if (Engine.IsPaused) return "paused";
+        string look = Engine.ActiveProfile is { } p ? $"{p.Name} profile" : "default look";
+        return Engine.ActiveScene is { } s ? $"{s.Name} scene on {look}" : look;
+    }
+
+    private void NextScene(bool notify)
+    {
+        if (Engine.IsPaused) Engine.SetPaused(false);
+        var scene = Engine.NextScene();
+        if (notify) _tray?.ShowNotification("Levitas Arc", scene == null ? "Scene off" : $"Scene: {scene.Name}");
+    }
+
+    /// <summary>Registers the hotkeys saved in settings. Returns what couldn't be registered.</summary>
+    public static IReadOnlyDictionary<HotkeyAction, string> ApplyHotkeys()
+    {
+        var hk = _current?._hotkeys;
+        if (hk == null) return new Dictionary<HotkeyAction, string>();
+        hk.Apply(Engine.Settings.Hotkeys);
+        return hk.Problems;
+    }
+
+    /// <summary>While the user is typing a new hotkey, the old ones must not fire.</summary>
+    public static void SuspendHotkeys() => _current?._hotkeys?.UnregisterAll();
 
     public void ShowMainWindow()
     {
@@ -106,6 +150,8 @@ public partial class App : Application
 
     private void Shutdown()
     {
+        _hotkeys?.Dispose();
+        _hotkeys = null;
         _tray?.Dispose();
         _tray = null;
         Engine.Dispose(); // puts gamma and vibrance back

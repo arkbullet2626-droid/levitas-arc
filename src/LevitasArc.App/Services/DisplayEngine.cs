@@ -1,5 +1,7 @@
 using LevitasArc.Core.Color;
 using LevitasArc.Core.Display;
+using LevitasArc.Core.Input;
+using LevitasArc.Core.Presets;
 using LevitasArc.Core.Profiles;
 using LevitasArc.Core.Safety;
 using LevitasArc.Core.Settings;
@@ -13,8 +15,9 @@ namespace LevitasArc.App.Services;
 /// Which look is on screen:
 ///   1. Paused: nothing.
 ///   2. A look being edited on the Colour page: that one, so you see what you change.
-///   3. A game profile whose game is in front.
-///   4. Otherwise the default look.
+///   3. A scene (preset switched on with the hotkey or Presets page), laid over 4 or 5.
+///   4. A game profile whose game is in front.
+///   5. Otherwise the default look.
 ///
 /// When Levitas Arc quits, gamma and vibrance go back to how they were before it changed them
 /// (the colour filter clears by itself), so the PC is never left changed.
@@ -30,6 +33,7 @@ public sealed class DisplayEngine : IDisposable
     private bool _paused;
     private bool _editing;
     private string? _editProfileId;
+    private string? _scenePresetId;
     private bool _disposed;
 
     public DisplayEngine()
@@ -58,6 +62,9 @@ public sealed class DisplayEngine : IDisposable
     public string? ForegroundProcess => _watcher?.Current;
 
     public bool IsPaused => _paused;
+
+    /// <summary>The preset switched on as a scene, or null.</summary>
+    public Preset? ActiveScene => _scenePresetId == null ? null : _settings.FindPreset(_scenePresetId);
 
     /// <summary>Raised after the look on screen is worked out again (profile switch, pause, edit).</summary>
     public event Action? StateChanged;
@@ -128,6 +135,42 @@ public sealed class DisplayEngine : IDisposable
 
     public void SetKeepRunningInTray(bool on) => Update(_settings with { KeepRunningInTray = on });
 
+    public void SetHotkeys(HotkeySettings hotkeys) => Update(_settings with { Hotkeys = hotkeys });
+
+    // ---- Presets and scenes ----
+
+    public void SavePreset(Preset preset) => Update(_settings.WithPreset(preset));
+
+    public void DeletePreset(string id)
+    {
+        if (_scenePresetId == id) _scenePresetId = null;
+        Update(_settings.WithoutPreset(id));
+    }
+
+    /// <summary>Makes a preset from a saved look (null = default look).</summary>
+    public Preset PresetFromLook(string name, string? profileId) =>
+        Preset.FromLook(name, _settings.LookFor(profileId), PrimaryMonitor?.DeviceName);
+
+    /// <summary>Copies a preset into a saved look for good (null = default look).</summary>
+    public void UsePresetFor(string? profileId, Preset preset) =>
+        Update(_settings.WithLook(profileId, preset.Over(_settings.LookFor(profileId), PrimaryMonitor?.DeviceName)));
+
+    /// <summary>Shows a preset on top of whatever look is active, until turned off. Null turns the scene off.</summary>
+    public void SetScene(string? presetId)
+    {
+        _scenePresetId = presetId == null || _settings.FindPreset(presetId) == null ? null : presetId;
+        Reapply();
+    }
+
+    /// <summary>Steps to the next preset as a scene; after the last one, back to no scene. Returns the scene now on.</summary>
+    public Preset? NextScene()
+    {
+        var all = _settings.AllPresets;
+        int i = _scenePresetId == null ? -1 : all.ToList().FindIndex(p => p.Id == _scenePresetId);
+        SetScene(i + 1 < all.Count ? all[i + 1].Id : null);
+        return ActiveScene;
+    }
+
     // ---- Pause and reset ----
 
     public void SetPaused(bool paused)
@@ -139,7 +182,8 @@ public sealed class DisplayEngine : IDisposable
     /// <summary>Puts every setting back to normal and forgets looks and profiles.</summary>
     public void ResetEverything()
     {
-        _settings = new AppSettings { KeepRunningInTray = _settings.KeepRunningInTray };
+        _settings = new AppSettings { KeepRunningInTray = _settings.KeepRunningInTray, Hotkeys = _settings.Hotkeys };
+        _scenePresetId = null;
         _applied = new Look();
         SafeRun(() => _filter.Reset());
         SafeRun(() => RestorePoint.RestoreAndClear());
@@ -180,6 +224,7 @@ public sealed class DisplayEngine : IDisposable
         {
             profile = ProfileMatcher.Find(_settings.Profiles, _watcher?.Current);
             target = profile?.Look ?? _settings.DefaultLook;
+            if (ActiveScene is { } scene) target = scene.Over(target, PrimaryMonitor?.DeviceName);
         }
 
         ApplyLook(target);

@@ -101,6 +101,14 @@ public sealed class TrayIcon : IDisposable
     private string _tooltip;
     private bool _added;
 
+    private const int WM_HOTKEY = 0x0312;
+
+    /// <summary>The hidden window, which also receives global hotkeys.</summary>
+    public IntPtr Handle => _hwnd;
+
+    /// <summary>A hotkey registered on Handle was pressed; the argument is its id.</summary>
+    public event Action<int>? HotkeyPressed;
+
     /// <summary>Left click on the icon.</summary>
     public event Action? Clicked;
 
@@ -172,6 +180,11 @@ public sealed class TrayIcon : IDisposable
             int mouse = (int)(lParam.ToInt64() & 0xFFFF);
             if (mouse == WM_LBUTTONUP) Clicked?.Invoke();
             else if (mouse == WM_RBUTTONUP || mouse == WM_CONTEXTMENU) ShowMenu();
+            return IntPtr.Zero;
+        }
+        if (msg == WM_HOTKEY)
+        {
+            HotkeyPressed?.Invoke(wParam.ToInt32());
             return IntPtr.Zero;
         }
         if (msg == _taskbarCreated && _taskbarCreated != 0)

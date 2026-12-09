@@ -61,6 +61,7 @@ public sealed partial class MainWindow : Window
         Type page = tag switch
         {
             "games" => typeof(GamesPage),
+            "presets" => typeof(PresetsPage),
             "display" => typeof(DisplayPage),
             "settings" => typeof(AboutPage),
             _ => typeof(ColourPage),

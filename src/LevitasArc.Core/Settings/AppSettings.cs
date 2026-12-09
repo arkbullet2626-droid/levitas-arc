@@ -1,6 +1,8 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using LevitasArc.Core.Color;
+using LevitasArc.Core.Input;
+using LevitasArc.Core.Presets;
 
 namespace LevitasArc.Core.Settings;
 
@@ -79,6 +81,28 @@ public sealed record AppSettings
     /// <summary>Closing the window keeps Levitas Arc running in the notification area.</summary>
     public bool KeepRunningInTray { get; set; } = true;
 
+    /// <summary>The user's own presets (the built-in ones aren't stored).</summary>
+    public List<Preset> Presets { get; set; } = new();
+
+    public HotkeySettings Hotkeys { get; set; } = new();
+
+    /// <summary>Built-in presets first, then the user's.</summary>
+    [JsonIgnore]
+    public IReadOnlyList<Preset> AllPresets => Preset.BuiltIn.Concat(Presets).ToList();
+
+    public Preset? FindPreset(string id) => AllPresets.FirstOrDefault(p => p.Id == id);
+
+    public AppSettings WithPreset(Preset preset)
+    {
+        if (preset.IsBuiltIn) return this;
+        var list = Presets.ToList();
+        int i = list.FindIndex(p => p.Id == preset.Id);
+        if (i >= 0) list[i] = preset.Clamped(); else list.Add(preset.Clamped());
+        return this with { Presets = list };
+    }
+
+    public AppSettings WithoutPreset(string id) => this with { Presets = Presets.Where(p => p.Id != id).ToList() };
+
     /// <summary>The look used when no game profile matches.</summary>
     [JsonIgnore]
     public Look DefaultLook => new() { FilterEnabled = FilterEnabled, Color = Color, Monitors = Monitors };
@@ -129,6 +153,8 @@ public sealed record AppSettings
             {
                 Color = loaded.Color.Clamped(),
                 Profiles = loaded.Profiles.Select(p => p with { Look = p.Look.Clamped() }).ToList(),
+                Presets = (loaded.Presets ?? new()).Where(p => !p.IsBuiltIn).Select(p => p.Clamped()).ToList(),
+                Hotkeys = loaded.Hotkeys ?? new HotkeySettings(),
             };
         }
         catch (Exception ex)

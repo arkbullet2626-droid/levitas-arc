@@ -56,6 +56,12 @@
                             <TextBlock Text="Games" FontSize="14" VerticalAlignment="Center" />
                         </StackPanel>
                     </ListViewItem>
+                    <ListViewItem Tag="presets" AutomationProperties.Name="Presets">
+                        <StackPanel Orientation="Horizontal" Spacing="14">
+                            <FontIcon Glyph="&#xE771;" FontSize="16" />
+                            <TextBlock Text="Presets" FontSize="14" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </ListViewItem>
                     <ListViewItem Tag="display" AutomationProperties.Name="Display">
                         <StackPanel Orientation="Horizontal" Spacing="14">
                             <FontIcon Glyph="&#xE7F4;" FontSize="16" />
