@@ -4,14 +4,36 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  build:
+  test:
+    name: Core tests (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - run: dotnet test tests/LevitasArc.Core.Tests -c Release
+
+  windows:
+    name: App and spike (Windows)
+    needs: test
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: 8.0.x
-      - run: dotnet build LevitasArc.sln -c Release -warnaserror
-      - run: dotnet test LevitasArc.sln -c Release --no-build
+          global-json-file: global.json
+      - run: dotnet publish src/LevitasArc.App/LevitasArc.App.csproj -c Release -r win-x64 -p:Platform=x64 -o out/LevitasArc
+      - run: dotnet publish src/LevitasArc.Spike -c Release -r win-x64 -p:DebugType=none -o out/spike
+      - uses: actions/upload-artifact@v5
+        with:
+          name: LevitasArc-build
+          path: out/
+          retention-days: 14

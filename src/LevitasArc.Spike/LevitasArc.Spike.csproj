@@ -2,15 +2,8 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
-    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <TargetFramework>$(LevitasWindowsTfm)</TargetFramework>
     <AssemblyName>levitas-spike</AssemblyName>
-    <Version>0.1.0</Version>
-    <Company>Opifex Studios</Company>
-    <Product>Levitas Arc</Product>
     <Description>Levitas Arc phase 1 test tool</Description>
     <!-- Download build: one compressed, trimmed exe with the .NET runtime inside. -->
     <PublishSingleFile>true</PublishSingleFile>

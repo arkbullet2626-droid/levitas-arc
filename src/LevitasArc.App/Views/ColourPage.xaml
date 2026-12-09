@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="LevitasArc.App.Views.ColourPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent">
+
+    <ScrollViewer>
+        <StackPanel Padding="32,8,32,32" Spacing="20" MaxWidth="820" HorizontalAlignment="Left">
+            <StackPanel Spacing="6">
+                <TextBlock Text="Colour" Style="{StaticResource PageTitleTextStyle}" />
+                <TextBlock Style="{StaticResource SecondaryTextStyle}"
+                           Text="Changes apply as you move a slider and stay while Levitas Arc is open. Closing it puts your screen back to normal." />
+            </StackPanel>
+
+            <InfoBar x:Name="ProblemBar" Severity="Warning" IsOpen="False" IsClosable="True" Title="Something didn't apply" />
+
+            <!-- Whole screen -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="16">
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Whole screen" Style="{StaticResource SectionTitleTextStyle}" />
+                            <TextBlock Text="A colour filter over every monitor." Style="{StaticResource SecondaryTextStyle}" />
+                        </StackPanel>
+                        <ToggleSwitch x:Name="FilterToggle" HorizontalAlignment="Right" OnContent="On" OffContent="Off"
+                                      Toggled="FilterToggle_Toggled" AutomationProperties.Name="Colour filter" />
+                    </Grid>
+
+                    <StackPanel x:Name="FilterSliders" Spacing="8">
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="110" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="56" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Saturation" VerticalAlignment="Center" Style="{StaticResource BodyTextStyle}" />
+                            <Slider x:Name="SaturationSlider" Grid.Column="1" Minimum="0" Maximum="300" StepFrequency="1"
+                                    ValueChanged="ColourSlider_ValueChanged" AutomationProperties.Name="Saturation" />
+                            <TextBlock x:Name="SaturationValue" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right"
+                                       Style="{StaticResource BodyTextStyle}" />
+                        </Grid>
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="110" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="56" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Brightness" VerticalAlignment="Center" Style="{StaticResource BodyTextStyle}" />
+                            <Slider x:Name="BrightnessSlider" Grid.Column="1" Minimum="-100" Maximum="100" StepFrequency="1"
+                                    ValueChanged="ColourSlider_ValueChanged" AutomationProperties.Name="Brightness" />
+                            <TextBlock x:Name="BrightnessValue" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right"
+                                       Style="{StaticResource BodyTextStyle}" />
+                        </Grid>
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="110" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="56" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Contrast" VerticalAlignment="Center" Style="{StaticResource BodyTextStyle}" />
+                            <Slider x:Name="ContrastSlider" Grid.Column="1" Minimum="0" Maximum="200" StepFrequency="1"
+                                    ValueChanged="ColourSlider_ValueChanged" AutomationProperties.Name="Contrast" />
+                            <TextBlock x:Name="ContrastValue" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right"
+                                       Style="{StaticResource BodyTextStyle}" />
+                        </Grid>
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="110" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="56" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Warmth" VerticalAlignment="Center" Style="{StaticResource BodyTextStyle}" />
+                            <Slider x:Name="WarmthSlider" Grid.Column="1" Minimum="-100" Maximum="100" StepFrequency="1"
+                                    ValueChanged="ColourSlider_ValueChanged" AutomationProperties.Name="Warmth" />
+                            <TextBlock x:Name="WarmthValue" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right"
+                                       Style="{StaticResource BodyTextStyle}" />
+                        </Grid>
+                    </StackPanel>
+
+                    <Button Content="Back to normal" Click="ResetColour_Click" Style="{StaticResource SecondaryButtonStyle}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Per monitor -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="16">
+                    <StackPanel>
+                        <TextBlock Text="Per monitor" Style="{StaticResource SectionTitleTextStyle}" />
+                        <TextBlock Text="Vibrance and gamma for one monitor at a time." Style="{StaticResource SecondaryTextStyle}" />
+                    </StackPanel>
+
+                    <ComboBox x:Name="MonitorBox" Header="Monitor" MinWidth="320"
+                              SelectionChanged="MonitorBox_SelectionChanged" />
+
+                    <StackPanel Spacing="4">
+                        <Grid>
+                            <TextBlock Text="Digital vibrance (NVIDIA)" VerticalAlignment="Center" Style="{StaticResource BodyTextStyle}" />
+                            <ToggleSwitch x:Name="VibranceToggle" HorizontalAlignment="Right" OnContent="Changed" OffContent="Windows default"
+                                          Toggled="MonitorControl_Changed" AutomationProperties.Name="Change vibrance" />
+                        </Grid>
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="56" />
+                            </Grid.ColumnDefinitions>
+                            <Slider x:Name="VibranceSlider" Minimum="0" Maximum="100" StepFrequency="1"
+                                    ValueChanged="MonitorSlider_ValueChanged" AutomationProperties.Name="Vibrance" />
+                            <TextBlock x:Name="VibranceValue" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right"
+                                       Style="{StaticResource BodyTextStyle}" />
+                        </Grid>
+                        <TextBlock x:Name="VibranceNote" Style="{StaticResource SecondaryTextStyle}" Visibility="Collapsed"
+                                   Text="Vibrance needs an NVIDIA graphics card. AMD and Intel support is coming later." />
+                    </StackPanel>
+
+                    <StackPanel Spacing="4">
+                        <Grid>
+                            <TextBlock Text="Gamma" VerticalAlignment="Center" Style="{StaticResource BodyTextStyle}" />
+                            <ToggleSwitch x:Name="GammaToggle" HorizontalAlignment="Right" OnContent="Changed" OffContent="Windows default"
+                                          Toggled="MonitorControl_Changed" AutomationProperties.Name="Change gamma" />
+                        </Grid>
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="56" />
+                            </Grid.ColumnDefinitions>
+                            <Slider x:Name="GammaSlider" Minimum="50" Maximum="200" StepFrequency="1"
+                                    ValueChanged="MonitorSlider_ValueChanged" AutomationProperties.Name="Gamma" />
+                            <TextBlock x:Name="GammaValue" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right"
+                                       Style="{StaticResource BodyTextStyle}" />
+                        </Grid>
+                        <TextBlock Style="{StaticResource SecondaryTextStyle}"
+                                   Text="1.00 is normal. Higher brightens dark and middle tones." />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

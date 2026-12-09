@@ -1,14 +1,14 @@
 name: release
 
-# Builds the download zip and attaches it to a GitHub Release.
-# Either push a tag like v0.1.0, or run it from the Actions tab and type a version.
+# Builds the downloads and attaches them to a GitHub Release.
+# Run it from the Actions tab and type a version (e.g. v0.2.0), or push a v* tag.
 on:
   push:
     tags: ['v*']
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version tag to release, e.g. v0.1.0'
+        description: 'Version tag to release, e.g. v0.2.0'
         required: true
 
 permissions:
@@ -18,20 +18,32 @@ jobs:
   release:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: 8.0.x
-      - run: dotnet test LevitasArc.sln -c Release
-      - run: dotnet publish src/LevitasArc.Spike -c Release -r win-x64 -p:DebugType=none -o out
+          global-json-file: global.json
+      - run: dotnet test tests/LevitasArc.Core.Tests -c Release
+      - run: dotnet publish src/LevitasArc.App/LevitasArc.App.csproj -c Release -r win-x64 -p:Platform=x64 -o out/LevitasArc
+      - run: dotnet publish src/LevitasArc.Spike -c Release -r win-x64 -p:DebugType=none -o out/spike
       - shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.version || github.ref_name }}
         run: |
-          Copy-Item README.md out/
-          Copy-Item LICENSE out/LICENSE.txt
-          $name = "levitas-arc-spike-$($env:TAG.TrimStart('v'))-win-x64.zip"
-          Compress-Archive -Path out/* -DestinationPath $name
-          (Get-FileHash $name -Algorithm SHA256).Hash.ToLower() + "  $name" | Out-File "$name.sha256" -Encoding ascii
-          gh release create $env:TAG $name "$name.sha256" --target $env:GITHUB_SHA --title "Levitas Arc $env:TAG" --notes "Phase 1 test build for Windows 10/11, 64-bit. Not signed yet, so Windows SmartScreen will warn."
+          $v = $env:TAG.TrimStart('v')
+          Copy-Item README.md, LICENSE out/LevitasArc/
+          Copy-Item README.md, LICENSE out/spike/
+          Get-ChildItem out/LevitasArc -Filter *.pdb -Recurse | Remove-Item
+          $app = "LevitasArc-$v-win-x64.zip"
+          $spike = "levitas-arc-spike-$v-win-x64.zip"
+          Compress-Archive -Path out/LevitasArc/* -DestinationPath $app
+          Compress-Archive -Path out/spike/* -DestinationPath $spike
+          Get-ChildItem *.zip | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Set-Content SHA256SUMS.txt
+          $notes = @"
+          **Download LevitasArc-$v-win-x64.zip**, unzip it anywhere, and double-click LevitasArc.exe. Windows 10/11, 64-bit. Nothing to install.
+
+          Not signed yet, so Windows SmartScreen will warn: choose More info, then Run anyway.
+
+          The levitas-arc-spike zip is the command-line test tool, for troubleshooting.
+          "@
+          gh release create $env:TAG $app $spike SHA256SUMS.txt --target $env:GITHUB_SHA --title "Levitas Arc $env:TAG" --notes $notes

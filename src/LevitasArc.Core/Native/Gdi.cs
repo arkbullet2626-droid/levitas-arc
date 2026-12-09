@@ -13,6 +13,7 @@ internal static class Gdi
     internal const int DM_PELSHEIGHT = 0x100000;
     internal const int DM_DISPLAYFREQUENCY = 0x400000;
 
+    internal const uint CDS_UPDATEREGISTRY = 0x1;
     internal const uint CDS_TEST = 0x2;
     internal const uint CDS_FULLSCREEN = 0x4; // temporary change, undone when reset or on reboot
     internal const int DISP_CHANGE_SUCCESSFUL = 0;

@@ -1,0 +1,19 @@
+<Project>
+  <!-- Shared settings for every Levitas Arc project. Bump Version here for each release. -->
+  <PropertyGroup>
+    <Version>0.2.0</Version>
+    <Product>Levitas Arc</Product>
+    <Company>Opifex Studios</Company>
+    <Authors>Opifex Studios</Authors>
+    <Copyright>Copyright (c) 2026 Opifex Studios</Copyright>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- One Windows target for all projects. Min 19041 keeps Windows 10 22H2 working. -->
+    <LevitasWindowsTfm>net10.0-windows10.0.26100.0</LevitasWindowsTfm>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <!-- Lets Core, the spike and the tests build on Linux too. The WinUI app still needs Windows. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+</Project>

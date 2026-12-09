@@ -50,24 +50,34 @@ public sealed class RestorePoint
         File.WriteAllText(path, JsonSerializer.Serialize(this, RestorePointJson.Default.RestorePoint));
     }
 
-    /// <summary>Puts gamma and vibrance back and deletes the restore point. Returns lines describing what happened.</summary>
+    /// <summary>
+    /// Puts gamma and vibrance back and deletes the restore point. Returns lines describing what happened.
+    /// With no restore point nothing was changed, so nothing is touched.
+    /// </summary>
     public static IReadOnlyList<string> RestoreAndClear(string? path = null)
     {
         path ??= DefaultPath;
-        var log = new List<string>();
         var rp = Load(path);
-        foreach (var m in Monitors.List())
-        {
-            ushort[] ramp = rp != null && rp.GammaRamps.TryGetValue(m.DeviceName, out var saved) ? saved : GammaRamp.Identity();
-            log.Add($"{m.DeviceName} gamma: {(GammaRamp.Set(m.DeviceName, ramp) ? "restored" : "FAILED")}");
+        if (rp == null) return new[] { "Nothing to restore: no changes were saved." };
 
-            if (!NvidiaVibrance.IsAvailable) continue;
-            bool ok = rp != null && rp.VibranceLevels.TryGetValue(m.DeviceName, out int level)
-                ? NvidiaVibrance.SetLevel(m.DeviceName, level)
-                : NvidiaVibrance.ResetToDefault(m.DeviceName);
-            log.Add($"{m.DeviceName} vibrance: {(ok ? "restored" : "not changed")}");
-        }
+        var log = new List<string>();
+        foreach (var m in Monitors.List())
+            log.AddRange(rp.RestoreMonitor(m.DeviceName, gamma: true, vibrance: true));
         if (File.Exists(path)) File.Delete(path);
+        return log;
+    }
+
+    /// <summary>Puts one monitor's gamma and/or vibrance back to the saved originals.</summary>
+    public IReadOnlyList<string> RestoreMonitor(string deviceName, bool gamma, bool vibrance)
+    {
+        var log = new List<string>();
+        if (gamma)
+        {
+            ushort[] ramp = GammaRamps.TryGetValue(deviceName, out var saved) ? saved : GammaRamp.Identity();
+            log.Add($"{deviceName} gamma: {(GammaRamp.Set(deviceName, ramp) ? "restored" : "FAILED")}");
+        }
+        if (vibrance && VibranceLevels.TryGetValue(deviceName, out int level) && NvidiaVibrance.IsAvailable)
+            log.Add($"{deviceName} vibrance: {(NvidiaVibrance.SetLevel(deviceName, level) ? "restored" : "FAILED")}");
         return log;
     }
 }

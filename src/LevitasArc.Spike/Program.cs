@@ -15,7 +15,7 @@ Levitas Arc spike commands
   color <sat%> [bright] [contrast%] [warmth]
                                Colour filter, e.g. "color 150" or "color 120 10 110 20"
                                Stays on until you press Enter, then clears.
-  gamma <value> [monitor#]     Gamma ramp, e.g. "gamma 1.3" (1 = normal)
+  gamma <value> [monitor#]     Gamma ramp, e.g. "gamma 1.3" (1 = normal; main monitor if none given)
   vibrance <0-100> [monitor#]  NVIDIA Digital Vibrance as % of the driver range
   modes [monitor#]             List resolutions and refresh rates
   res <w> <h> <hz> [monitor#]  Change resolution for 15 s, then revert
@@ -142,7 +142,8 @@ int Run(string[] args)
     var monitors = Monitors.List();
     string MonitorArg(int index)
     {
-        int n = args.Length > index && int.TryParse(args[index], out int v) ? v : 1;
+        if (args.Length <= index || !int.TryParse(args[index], out int n))
+            return Monitors.Primary(monitors)?.DeviceName ?? throw new InvalidOperationException("No monitors found.");
         if (n < 1 || n > monitors.Count) throw new ArgumentException($"Monitor {n} not found. Run 'info' to list them.");
         return monitors[n - 1].DeviceName;
     }

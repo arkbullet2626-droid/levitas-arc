@@ -7,7 +7,8 @@ public sealed record DisplayMode(int Width, int Height, int RefreshHz, int BitsP
     public override string ToString() => $"{Width}x{Height} @ {RefreshHz} Hz";
 }
 
-public enum ModeChangeResult { Ok, NotSupported, Failed }
+// Failed first, so a default value never reads as success.
+public enum ModeChangeResult { Failed, Ok, NotSupported }
 
 /// <summary>Resolution and refresh rate. Changes are temporary until <see cref="ResetToSaved"/> or a reboot.</summary>
 public static class DisplayModes
@@ -33,6 +34,13 @@ public static class DisplayModes
 
     /// <summary>Tests the mode first, then applies it temporarily (not saved to the registry).</summary>
     public static ModeChangeResult Apply(string monitorDeviceName, int width, int height, int refreshHz)
+        => Change(monitorDeviceName, width, height, refreshHz, Gdi.CDS_FULLSCREEN);
+
+    /// <summary>Tests the mode first, then applies it and saves it as the Windows setting, so it survives a restart.</summary>
+    public static ModeChangeResult ApplyAndSave(string monitorDeviceName, int width, int height, int refreshHz)
+        => Change(monitorDeviceName, width, height, refreshHz, Gdi.CDS_UPDATEREGISTRY);
+
+    private static ModeChangeResult Change(string monitorDeviceName, int width, int height, int refreshHz, uint flags)
     {
         var dm = Gdi.DEVMODE.Create();
         if (!Gdi.EnumDisplaySettings(monitorDeviceName, Gdi.ENUM_CURRENT_SETTINGS, ref dm)) return ModeChangeResult.Failed;
@@ -43,7 +51,7 @@ public static class DisplayModes
 
         if (Gdi.ChangeDisplaySettingsEx(monitorDeviceName, ref dm, IntPtr.Zero, Gdi.CDS_TEST, IntPtr.Zero) != Gdi.DISP_CHANGE_SUCCESSFUL)
             return ModeChangeResult.NotSupported;
-        return Gdi.ChangeDisplaySettingsEx(monitorDeviceName, ref dm, IntPtr.Zero, Gdi.CDS_FULLSCREEN, IntPtr.Zero) == Gdi.DISP_CHANGE_SUCCESSFUL
+        return Gdi.ChangeDisplaySettingsEx(monitorDeviceName, ref dm, IntPtr.Zero, flags, IntPtr.Zero) == Gdi.DISP_CHANGE_SUCCESSFUL
             ? ModeChangeResult.Ok : ModeChangeResult.Failed;
     }
 

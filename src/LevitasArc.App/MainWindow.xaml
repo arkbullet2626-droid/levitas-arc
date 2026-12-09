@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="LevitasArc.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Levitas Arc">
+
+    <Grid x:Name="RootGrid" Background="{ThemeResource OpifexBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Custom title bar; Windows still draws minimise / maximise / close on the right. -->
+        <Grid x:Name="AppTitleBar" Grid.Row="0" Background="{ThemeResource OpifexBackgroundBrush}">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0" Spacing="10">
+                <Image Source="ms-appx:///Assets/LevitasArc-64.png" Width="20" Height="20" AutomationProperties.AccessibilityView="Raw" />
+                <TextBlock Text="Levitas Arc" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center"
+                           Foreground="{ThemeResource OpifexCreamBrush}" />
+                <TextBlock Text="by Opifex Studios" FontSize="12" VerticalAlignment="Center"
+                           Foreground="{ThemeResource OpifexSecondaryTextBrush}" />
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="208" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="0" Padding="12,4,12,12">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <ListView x:Name="NavList" Grid.Row="0" SelectionMode="Single"
+                          SelectionChanged="NavList_SelectionChanged"
+                          AutomationProperties.Name="Main sections">
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                            <Setter Property="MinHeight" Value="44" />
+                            <Setter Property="Margin" Value="0,2" />
+                            <Setter Property="CornerRadius" Value="8" />
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                    <ListViewItem Tag="colour" AutomationProperties.Name="Colour">
+                        <StackPanel Orientation="Horizontal" Spacing="14">
+                            <FontIcon Glyph="&#xE790;" FontSize="16" />
+                            <TextBlock Text="Colour" FontSize="14" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </ListViewItem>
+                    <ListViewItem Tag="display" AutomationProperties.Name="Display">
+                        <StackPanel Orientation="Horizontal" Spacing="14">
+                            <FontIcon Glyph="&#xE7F4;" FontSize="16" />
+                            <TextBlock Text="Display" FontSize="14" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </ListViewItem>
+                    <ListViewItem Tag="about" AutomationProperties.Name="About">
+                        <StackPanel Orientation="Horizontal" Spacing="14">
+                            <FontIcon Glyph="&#xE946;" FontSize="16" />
+                            <TextBlock Text="About" FontSize="14" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </ListViewItem>
+                </ListView>
+
+                <TextBlock x:Name="VersionText" Grid.Row="1" Margin="8,8,0,0" FontSize="12"
+                           Foreground="{ThemeResource OpifexSecondaryTextBrush}" />
+            </Grid>
+
+            <Frame x:Name="ContentFrame" Grid.Column="1" />
+        </Grid>
+    </Grid>
+</Window>
