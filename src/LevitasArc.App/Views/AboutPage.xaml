@@ -55,7 +55,7 @@
                         <TextBlock Grid.Row="2" Text="Open Levitas Arc" VerticalAlignment="Center" Style="{StaticResource BodyTextStyle}" />
                         <TextBox x:Name="OpenKeyBox" Grid.Row="2" Grid.Column="1" IsReadOnly="True" Tag="Open" AutomationProperties.Name="Hotkey to open Levitas Arc" />
                     </Grid>
-                    <TextBlock x:Name="HotkeyMessage" Foreground="{ThemeResource OpifexDeepOrangeBrush}" Visibility="Collapsed" TextWrapping="Wrap" />
+                    <TextBlock x:Name="HotkeyMessage" Foreground="{ThemeResource LevitasWarningBrush}" Visibility="Collapsed" TextWrapping="Wrap" />
                     <Button Content="Put hotkeys back to default" Click="DefaultHotkeys_Click" Style="{StaticResource SecondaryButtonStyle}" />
                 </StackPanel>
             </Border>

@@ -5,16 +5,16 @@
 
 
     <Style x:Key="CardBorderStyle" TargetType="Border">
-        <Setter Property="Background" Value="{ThemeResource OpifexCardBrush}" />
-        <Setter Property="BorderBrush" Value="{ThemeResource OpifexBorderBrush}" />
+        <Setter Property="Background" Value="{ThemeResource LevitasCardBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource LevitasBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="12" />
         <Setter Property="Padding" Value="24" />
     </Style>
 
     <Style x:Key="InnerPanelBorderStyle" TargetType="Border">
-        <Setter Property="Background" Value="{ThemeResource OpifexInnerPanelBrush}" />
-        <Setter Property="BorderBrush" Value="{ThemeResource OpifexBorderBrush}" />
+        <Setter Property="Background" Value="{ThemeResource LevitasInnerPanelBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource LevitasBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="8" />
         <Setter Property="Padding" Value="16" />
@@ -23,31 +23,31 @@
     <Style x:Key="PageTitleTextStyle" TargetType="TextBlock">
         <Setter Property="FontSize" Value="28" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="{ThemeResource OpifexCreamBrush}" />
+        <Setter Property="Foreground" Value="{ThemeResource LevitasTextBrush}" />
         <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
 
     <Style x:Key="SectionTitleTextStyle" TargetType="TextBlock">
         <Setter Property="FontSize" Value="18" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="{ThemeResource OpifexCreamBrush}" />
+        <Setter Property="Foreground" Value="{ThemeResource LevitasTextBrush}" />
         <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
 
     <Style x:Key="BodyTextStyle" TargetType="TextBlock">
         <Setter Property="FontSize" Value="14" />
-        <Setter Property="Foreground" Value="{ThemeResource OpifexCreamBrush}" />
+        <Setter Property="Foreground" Value="{ThemeResource LevitasTextBrush}" />
         <Setter Property="TextWrapping" Value="Wrap" />
         <Setter Property="LineHeight" Value="21" />
     </Style>
 
     <Style x:Key="SecondaryTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextStyle}">
-        <Setter Property="Foreground" Value="{ThemeResource OpifexSecondaryTextBrush}" />
+        <Setter Property="Foreground" Value="{ThemeResource LevitasSecondaryTextBrush}" />
     </Style>
 
     <Style x:Key="LabelTextStyle" TargetType="TextBlock">
         <Setter Property="FontSize" Value="12" />
-        <Setter Property="Foreground" Value="{ThemeResource OpifexSecondaryTextBrush}" />
+        <Setter Property="Foreground" Value="{ThemeResource LevitasSecondaryTextBrush}" />
         <Setter Property="CharacterSpacing" Value="40" />
     </Style>
 

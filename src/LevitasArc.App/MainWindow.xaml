@@ -5,20 +5,20 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Title="Levitas Arc">
 
-    <Grid x:Name="RootGrid" Background="{ThemeResource OpifexBackgroundBrush}">
+    <Grid x:Name="RootGrid" Background="{ThemeResource LevitasBackgroundBrush}">
         <Grid.RowDefinitions>
             <RowDefinition Height="48" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
         <!-- Custom title bar; Windows still draws minimise / maximise / close on the right. -->
-        <Grid x:Name="AppTitleBar" Grid.Row="0" Background="{ThemeResource OpifexBackgroundBrush}">
+        <Grid x:Name="AppTitleBar" Grid.Row="0" Background="{ThemeResource LevitasBackgroundBrush}">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0" Spacing="10">
                 <Image Source="ms-appx:///Assets/LevitasArc-64.png" Width="20" Height="20" AutomationProperties.AccessibilityView="Raw" />
                 <TextBlock Text="Levitas Arc" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center"
-                           Foreground="{ThemeResource OpifexCreamBrush}" />
+                           Foreground="{ThemeResource LevitasTextBrush}" />
                 <TextBlock Text="by Opifex Studios" FontSize="12" VerticalAlignment="Center"
-                           Foreground="{ThemeResource OpifexSecondaryTextBrush}" />
+                           Foreground="{ThemeResource LevitasSecondaryTextBrush}" />
             </StackPanel>
         </Grid>
 
@@ -77,7 +77,7 @@
                 </ListView>
 
                 <TextBlock x:Name="VersionText" Grid.Row="1" Margin="8,8,0,0" FontSize="12"
-                           Foreground="{ThemeResource OpifexSecondaryTextBrush}" />
+                           Foreground="{ThemeResource LevitasSecondaryTextBrush}" />
             </Grid>
 
             <Frame x:Name="ContentFrame" Grid.Column="1" />

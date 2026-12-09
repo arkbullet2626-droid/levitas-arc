@@ -28,7 +28,7 @@
                         <Button Content="Add game" Click="Add_Click" Style="{StaticResource PrimaryButtonStyle}" />
                         <Button Content="Refresh list" Click="Refresh_Click" Style="{StaticResource SecondaryButtonStyle}" />
                     </StackPanel>
-                    <TextBlock x:Name="AddError" Foreground="{ThemeResource OpifexDeepOrangeBrush}" Visibility="Collapsed" TextWrapping="Wrap" />
+                    <TextBlock x:Name="AddError" Foreground="{ThemeResource LevitasWarningBrush}" Visibility="Collapsed" TextWrapping="Wrap" />
                 </StackPanel>
             </Border>
 

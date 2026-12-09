@@ -1,7 +1,7 @@
 <Project>
   <!-- Shared settings for every Levitas Arc project. Bump Version here for each release. -->
   <PropertyGroup>
-    <Version>0.4.0</Version>
+    <Version>0.4.1</Version>
     <Product>Levitas Arc</Product>
     <Company>Opifex Studios</Company>
     <Authors>Opifex Studios</Authors>

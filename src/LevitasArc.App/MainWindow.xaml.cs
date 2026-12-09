@@ -25,9 +25,9 @@ public sealed partial class MainWindow : Window
         tb.PreferredHeightOption = TitleBarHeightOption.Tall;
         tb.ButtonBackgroundColor = Colors.Transparent;
         tb.ButtonInactiveBackgroundColor = Colors.Transparent;
-        tb.ButtonForegroundColor = Color.FromArgb(0xFF, 0xF2, 0xEB, 0xDD);
-        tb.ButtonInactiveForegroundColor = Color.FromArgb(0xFF, 0xA3, 0x96, 0x7E);
-        tb.ButtonHoverBackgroundColor = Color.FromArgb(0xFF, 0x2E, 0x26, 0x17);
+        tb.ButtonForegroundColor = Color.FromArgb(0xFF, 0xE8, 0xEE, 0xFA);
+        tb.ButtonInactiveForegroundColor = Color.FromArgb(0xFF, 0x8C, 0x97, 0xB2);
+        tb.ButtonHoverBackgroundColor = Color.FromArgb(0xFF, 0x26, 0x30, 0x52);
 
         AppWindow.SetIcon("Assets/LevitasArc.ico");
         AppWindow.Resize(new SizeInt32(1040, 760));
