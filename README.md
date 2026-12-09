@@ -20,8 +20,9 @@ WinUI 3 app is built.
 
 ## Download
 
-Get `levitas-arc-spike-<version>-win-x64.zip` from the Releases page, unzip it, and run
-`levitas-spike.exe` from a terminal. Nothing to install: the .NET runtime is inside the exe.
+Get `levitas-arc-spike-<version>-win-x64.zip` from the Releases page, unzip it, and double-click
+`levitas-spike.exe`. A menu opens; choose 1 for the guided test, which saves
+`levitas-test-report.txt` on your desktop. Nothing to install: the .NET runtime is inside the exe.
 It is not signed yet, so Windows SmartScreen will warn: choose More info, then Run anyway.
 
 To publish a new download, run the release workflow from the Actions tab with a version such as `v0.1.0` (or push that tag). It builds the zip and attaches it to a Release.
